@@ -1,0 +1,19 @@
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Large Raw Datasets & Binary Artifacts (>50MB)
+massive_clinical_data.csv
+processed_massive_data.pkl
+*.joblib
+
+# OS & IDE Files
+.vscode/
+.DS_Store
+Thumbs.db
