@@ -82,3 +82,8 @@ streamlit run app_production.py
 
 ## Clinical Disclaimer
 *MedCore AI is an academic research and clinical decision-support prototype developed for educational and computational modeling purposes only. It is not a certified medical device and must not be used as a substitute for professional medical diagnosis or emergency care.*
+# MedCore AI — Large-Scale Explainable Clinical Differential Diagnosis Engine
+
+[![Live App](https://shields.io)](https://medcore-clinical-ai-jzkxmtjtwtqpnvmfu7yttv.streamlit.app/)
+
+**Live Interactive Web App:** [medcore-clinical-ai.streamlit.app](https://medcore-clinical-ai-jzkxmtjtwtqpnvmfu7yttv.streamlit.app/)
