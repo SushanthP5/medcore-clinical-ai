@@ -2,8 +2,6 @@ pandas
 numpy
 scikit-learn
 lightgbm
-shap
 streamlit
 plotly
-matplotlib
 joblib
