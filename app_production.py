@@ -57,8 +57,7 @@ def load_ai_engine():
     model = joblib.load("massive_lgbm_model.joblib")
     le = joblib.load("massive_label_encoder.joblib")
     features = joblib.load("massive_features.joblib")
-    explainer = shap.TreeExplainer(model)
-    return model, le, features, explainer
+    return model, le, features
 
 @st.cache_data
 def load_anatomy_and_symptoms():
@@ -211,21 +210,22 @@ with tab_diag:
             )
 
         with col_right:
-            st.subheader(f"Explainable AI (SHAP): Why {le.classes_[top5_idx[0]].title()}?")
-            shap_vals = explainer.shap_values(input_df)
-            top_cls = top5_idx[0]
 
-            if isinstance(shap_vals, list):
-                cls_shap = shap_vals[top_cls][0]
-            elif shap_vals.ndim == 3:
-                cls_shap = shap_vals[0, :, top_cls]
-            else:
-                cls_shap = shap_vals[0]
+            st.subheader(f"Explainable AI (SHAP): Why {le.classes_[top5_idx[0]].title()}?")
+            top_cls = top5_idx[0]
+            # Native LightGBM SHAP contributions: shape (1, n_classes * (n_features + 1))
+            contribs = model.predict(input_df, pred_contrib=True)[0]
+            n_feat = len(features)
+            start_idx = top_cls * (n_feat + 1)
+            cls_shap = contribs[start_idx : start_idx + n_feat]
 
             shap_df = pd.DataFrame({
+
                 "Symptom": [f.replace("_", " ").title() for f in features],
                 "Impact": cls_shap
+            
             }).sort_values(by="Impact", key=abs, ascending=True).tail(10)
+
 
             fig = px.bar(
                 shap_df,
